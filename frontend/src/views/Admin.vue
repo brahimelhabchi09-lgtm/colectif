@@ -14,10 +14,15 @@
         <textarea v-model="productForm.description" placeholder="Description" required></textarea>
         <input v-model.number="productForm.price" type="number" step="0.01" placeholder="Prix" required />
         <input v-model.number="productForm.stock" type="number" placeholder="Stock" required />
+        <input v-model="productForm.image" placeholder="URL de l'image" />
         <select v-model="productForm.category_id" required>
           <option value="">Sélectionner une catégorie</option>
           <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
         </select>
+        <label class="checkbox">
+          <input type="checkbox" v-model="productForm.is_eco_friendly" />
+          Écologique
+        </label>
         <button type="submit">{{ editingProduct ? 'Modifier' : 'Créer' }}</button>
       </form>
       <table>
@@ -47,6 +52,8 @@
       <h2>Catégories</h2>
       <form @submit.prevent="saveCategory" class="form">
         <input v-model="categoryForm.name" placeholder="Nom" required />
+        <textarea v-model="categoryForm.description" placeholder="Description"></textarea>
+        <input v-model="categoryForm.image" placeholder="URL de l'image" />
         <button type="submit">{{ editingCategory ? 'Modifier' : 'Créer' }}</button>
       </form>
       <ul>
@@ -101,8 +108,8 @@ const orders = ref([]);
 const editingProduct = ref(null);
 const editingCategory = ref(null);
 
-const productForm = ref({ name: '', description: '', price: '', stock: '', category_id: '' });
-const categoryForm = ref({ name: '' });
+const productForm = ref({ name: '', description: '', price: '', stock: '', category_id: '', image: '', is_eco_friendly: true });
+const categoryForm = ref({ name: '', description: '', image: '' });
 
 const fetchData = async () => {
   const [p, c, o] = await Promise.all([
@@ -128,7 +135,7 @@ const saveProduct = async () => {
 
 const editProduct = (p) => {
   editingProduct.value = p.id;
-  productForm.value = { ...p };
+  productForm.value = { ...p, is_eco_friendly: p.is_eco_friendly ?? true };
 };
 
 const deleteProduct = async (id) => {
@@ -201,6 +208,14 @@ onMounted(fetchData);
   padding: 0.5rem;
   border: 1px solid #ddd;
   border-radius: 4px;
+}
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.checkbox input {
+  width: auto;
 }
 .form button {
   padding: 0.75rem;

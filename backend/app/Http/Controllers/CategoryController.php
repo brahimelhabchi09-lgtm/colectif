@@ -28,14 +28,14 @@ class CategoryController extends Controller
         return response()->json($category, 201);
     }
 
-    public function show(string $id): JsonResponse
+    public function show(int $id): JsonResponse
     {
         $category = Category::with('products')->findOrFail($id);
 
         return response()->json($category);
     }
 
-    public function update(Request $request, string $id): JsonResponse
+    public function update(Request $request, int $id): JsonResponse
     {
         $category = Category::findOrFail($id);
 
@@ -50,7 +50,7 @@ class CategoryController extends Controller
         return response()->json($category);
     }
 
-    public function destroy(string $id): JsonResponse
+    public function destroy(int $id): JsonResponse
     {
         $category = Category::findOrFail($id);
         $category->delete();

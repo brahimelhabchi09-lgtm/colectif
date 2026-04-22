@@ -73,7 +73,7 @@ class OrderController extends Controller
         });
     }
 
-    public function show(Request $request, string $id): JsonResponse
+    public function show(Request $request, int $id): JsonResponse
     {
         $order = Order::with('items.product')->findOrFail($id);
 
@@ -84,7 +84,7 @@ class OrderController extends Controller
         return response()->json($order);
     }
 
-    public function update(Request $request, string $id): JsonResponse
+    public function update(Request $request, int $id): JsonResponse
     {
         $order = Order::findOrFail($id);
 

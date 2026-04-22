@@ -42,14 +42,14 @@ class ProductController extends Controller
         return response()->json($product, 201);
     }
 
-    public function show(string $id): JsonResponse
+    public function show(int $id): JsonResponse
     {
         $product = Product::with('category')->findOrFail($id);
 
         return response()->json($product);
     }
 
-    public function update(Request $request, string $id): JsonResponse
+    public function update(Request $request, int $id): JsonResponse
     {
         $product = Product::findOrFail($id);
 
@@ -68,7 +68,7 @@ class ProductController extends Controller
         return response()->json($product);
     }
 
-    public function destroy(string $id): JsonResponse
+    public function destroy(int $id): JsonResponse
     {
         $product = Product::findOrFail($id);
         $product->delete();

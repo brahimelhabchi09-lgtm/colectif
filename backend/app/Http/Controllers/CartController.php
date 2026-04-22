@@ -50,7 +50,7 @@ class CartController extends Controller
         return response()->json(['message' => 'Item added to cart'], 201);
     }
 
-    public function update(Request $request, string $id): JsonResponse
+    public function update(Request $request, int $id): JsonResponse
     {
         $cartItem = CartItem::where('id', $id)
             ->where('user_id', $request->user()->id)
@@ -70,7 +70,7 @@ class CartController extends Controller
         return response()->json($cartItem);
     }
 
-    public function destroy(Request $request, string $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
         $cartItem = CartItem::where('id', $id)
             ->where('user_id', $request->user()->id)

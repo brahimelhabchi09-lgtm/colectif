@@ -1,11 +1,11 @@
-FROM php:8.3-fpm
+FROM php:8.4-fpm
 
 RUN apt-get update && apt-get install -y \
     git \
     curl \
     libpng-dev \
     libonig-dev \
-    libxml-dev \
+    libxml2 \
     zip \
     unzip \
     postgresql-client \
@@ -16,15 +16,9 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www
 
-COPY composer.json composer.lock ./
-RUN composer install --no-dev --optimize-autoloader
-
 COPY . .
 
-RUN php artisan config:clear \
-    && php artisan route:clear \
-    && php artisan view:clear \
-    && php artisan cache:clear
+RUN composer install --no-dev --optimize-autoloader --no-scripts
 
 EXPOSE 3000
 

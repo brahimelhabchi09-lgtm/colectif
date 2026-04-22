@@ -26,7 +26,8 @@
 </template>
 
 <script setup>
-import { ref, storeToRefs } from 'vue';
+import { ref } from 'vue';
+import { storeToRefs } from 'pinia';
 import { useRouter } from 'vue-router';
 import { useCartStore } from '../stores/cart';
 import api from '../services/api';
